@@ -1,422 +1,530 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Rashid Ali - Flutter Developer Portfolio</title>
-   <script src="https://cdn.tailwindcss.com"></script>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-   <style>
-      * {
-         margin: 0;
-         padding: 0;
-         box-sizing: border-box;
-      }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rashid Ali | Full-Stack Software Engineer</title>
+  <meta name="description" content="Rashid Ali is a Full-Stack Software Engineer building production web and mobile apps with Vue.js, Next.js, TypeScript, FastAPI, Laravel, PostgreSQL and Flutter. Open to remote contract and part-time work.">
+  <meta name="author" content="Rashid Ali">
+  <link rel="canonical" href="https://rashid-droi.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rashid Ali | Full-Stack Software Engineer">
+  <meta property="og:description" content="Production full-stack apps with Vue.js, Next.js, TypeScript, FastAPI, Laravel and PostgreSQL. Open to remote contract work.">
+  <meta property="og:url" content="https://rashid-droi.github.io/portfolio/">
+  <meta property="og:image" content="https://rashid-droi.github.io/portfolio/profile.jpeg">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><text x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2334d399'>RA</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rashid Ali",
+    "jobTitle": "Full-Stack Software Engineer",
+    "email": "mailto:rashidalivvr087@gmail.com",
+    "url": "https://rashid-droi.github.io/portfolio/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kozhikode", "addressRegion": "Kerala", "addressCountry": "IN" },
+    "sameAs": ["https://github.com/rashid-droi", "https://www.linkedin.com/in/rashid-ali-050b6833b"]
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #fafaf7;
+      --card: #ffffff;
+      --accent: #059669;
+      --accent-2: #34d399;
+      --accent-soft: #ecfdf5;
+      --radius: 14px;
+      --max: 1120px;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --display: 'Sora', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink-2); background: var(--paper); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.2; }
+    .mono { font-family: var(--mono); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-      body {
-         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-         background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-         min-height: 100vh;
-      }
+    /* Nav */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(250,250,247,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: var(--mono); font-weight: 600; color: var(--ink); font-size: 15px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--ink-2); transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff !important; }
+    .nav-cta:hover { background: var(--accent); }
+    .menu-btn { display: none; background: none; border: 0; font-size: 22px; color: var(--ink); cursor: pointer; }
 
-      @keyframes fadeInUp {
-         from { opacity: 0; transform: translateY(30px); }
-         to { opacity: 1; transform: translateY(0); }
-      }
+    /* Hero */
+    .hero { padding: 88px 0 72px; position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 65%); opacity: .6; pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; position: relative; }
+    .status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--accent); background: var(--accent-soft); border: 1px solid #a7f3d0; padding: 6px 12px; border-radius: 999px; margin-bottom: 24px; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(5,150,105,.18); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(5,150,105,.05); } }
+    .hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .hero .role { font-family: var(--display); font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; color: var(--ink-2); margin-bottom: 20px; }
+    .hero .role em { font-style: normal; color: var(--accent); }
+    .hero p.lead { font-size: 18px; max-width: 600px; margin-bottom: 32px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; transition: transform .15s, background .2s, border-color .2s; border: 1.5px solid transparent; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--accent); }
+    .btn-line { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-line:hover { border-color: var(--accent); color: var(--accent); }
+    .photo-wrap { position: relative; justify-self: center; }
+    .photo-wrap img { width: 300px; height: 300px; object-fit: cover; border-radius: 24px; border: 6px solid #fff; box-shadow: 0 30px 60px -20px rgba(15,23,42,.35); position: relative; z-index: 1; }
+    .photo-wrap::after { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px solid var(--accent); border-radius: 24px; z-index: 0; }
+    .code-tag { position: absolute; z-index: 2; font-family: var(--mono); font-size: 12px; background: var(--ink); color: var(--accent-2); padding: 8px 12px; border-radius: 8px; box-shadow: 0 10px 25px -10px rgba(0,0,0,.4); }
+    .code-tag.t1 { top: 24px; left: -48px; }
+    .code-tag.t2 { bottom: 28px; right: -40px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 64px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); position: relative; }
+    .stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; font-family: var(--display); font-size: 30px; color: var(--ink); line-height: 1.1; }
+    .stat span { font-size: 14px; color: var(--muted); }
 
-      @keyframes slideInLeft {
-         from { opacity: 0; transform: translateX(-50px); }
-         to { opacity: 1; transform: translateX(0); }
-      }
+    /* Sections */
+    section { padding: 88px 0; }
+    .alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+    .sec-title { font-size: clamp(28px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .sec-intro { max-width: 680px; color: var(--muted); margin-bottom: 48px; font-size: 17px; }
 
-      @keyframes float {
-         0%,100% { transform: translateY(0px); }
-         50% { transform: translateY(-20px); }
-      }
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+    .about-grid p { margin-bottom: 16px; font-size: 17px; }
+    .about-list { list-style: none; display: grid; gap: 14px; }
+    .about-list li { display: flex; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .about-list i { color: var(--accent); font-size: 18px; margin-top: 3px; width: 20px; text-align: center; }
+    .about-list strong { display: block; color: var(--ink); font-size: 15px; }
+    .about-list span { font-size: 14px; color: var(--muted); }
 
-      @keyframes pulse-glow {
-         0%,100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
-         50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
-      }
+    /* Experience */
+    .timeline { position: relative; display: grid; gap: 28px; }
+    .job { display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+    .job-meta { padding-top: 4px; }
+    .job-meta .date { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+    .job-meta .place { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .job-body { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .job-body h3 { font-size: 21px; }
+    .job-body .company { font-weight: 600; color: var(--ink-2); margin: 4px 0 16px; }
+    .job-body ul { padding-left: 20px; display: grid; gap: 8px; }
+    .job-body li::marker { color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tag { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 6px; background: var(--accent-soft); color: #047857; border: 1px solid #d1fae5; }
 
-      .animate-fade-up { animation: fadeInUp 0.8s ease-out; }
-      .animate-slide-left { animation: slideInLeft 0.8s ease-out; }
-      .animate-float { animation: float 3s ease-in-out infinite; }
-      .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    /* Projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .filter { font-family: var(--mono); font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink-2); transition: all .2s; }
+    .filter:hover { border-color: var(--accent); color: var(--accent); }
+    .filter.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+    .project { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .project:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(15,23,42,.35); border-color: #cbd5e1; }
+    .project.featured { grid-column: span 2; background: linear-gradient(135deg, #0f172a, #1e293b); color: #cbd5e1; border-color: #0f172a; }
+    .project.featured h3 { color: #fff; }
+    .project.featured .tag { background: rgba(52,211,153,.12); color: var(--accent-2); border-color: rgba(52,211,153,.25); }
+    .project.featured .p-kind { color: var(--accent-2); }
+    .project.hidden { display: none; }
+    .p-kind { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }
+    .project h3 { font-size: 19px; margin-bottom: 10px; }
+    .project p { font-size: 15px; margin-bottom: 14px; }
+    .project ul { padding-left: 18px; font-size: 14px; display: grid; gap: 4px; margin-bottom: 6px; }
+    .project .tags { margin-top: auto; padding-top: 16px; }
+    .p-links { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .p-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); transition: all .2s; }
+    .p-link:hover { border-color: var(--accent); color: var(--accent); }
+    .featured .p-link { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); color: #fff; }
+    .featured .p-link:hover { border-color: var(--accent-2); color: var(--accent-2); }
 
-      .skill-card {
-         transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      }
-      .skill-card:hover {
-         transform: translateY(-10px);
-         box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-      }
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .skill-group { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .skill-group h3 { font-size: 16px; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .skill-group h3 i { color: var(--accent); width: 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 13px; padding: 5px 11px; border-radius: 6px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
 
-      .experience-card {
-         transition: all 0.3s ease;
-         border-radius: 12px;
-      }
-      .experience-card:hover {
-         transform: translateY(-8px);
-         box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
-      }
+    /* Education */
+    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .edu-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; border-top: 3px solid var(--accent); }
+    .edu-card .date { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+    .edu-card h3 { font-size: 18px; margin: 8px 0 6px; }
+    .edu-card p { font-size: 15px; color: var(--muted); }
 
-      .btn-primary {
-         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-         transition: all 0.3s ease;
-         position: relative;
-         overflow: hidden;
-      }
-      .btn-primary:hover {
-         transform: translateY(-2px);
-         box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-      }
-      .btn-primary::before {
-         content: '';
-         position: absolute;
-         top: 0;
-         left: -100%;
-         width: 100%;
-         height: 100%;
-         background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-         transition: left 0.3s ease;
-         z-index: -1;
-      }
-      .btn-primary:hover::before { left: 0; }
+    /* Contact */
+    .contact { background: var(--ink); color: #cbd5e1; }
+    .contact .sec-title { color: #fff; }
+    .contact .eyebrow { color: var(--accent-2); }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+    .contact p.big { font-size: 18px; margin-bottom: 28px; max-width: 520px; }
+    .contact .btn-dark { background: var(--accent); }
+    .contact .btn-dark:hover { background: #10b981; }
+    .contact .btn-line { border-color: #475569; color: #fff; }
+    .contact .btn-line:hover { border-color: var(--accent-2); color: var(--accent-2); }
+    .c-list { list-style: none; display: grid; gap: 12px; }
+    .c-list a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid #1e293b; border-radius: 12px; background: #111c33; transition: border-color .2s; overflow-wrap: anywhere; }
+    .c-list a:hover { border-color: var(--accent-2); }
+    .c-list i { color: var(--accent-2); width: 20px; text-align: center; font-size: 17px; }
+    .c-list small { display: block; color: #64748b; font-size: 12px; font-family: var(--mono); }
+    .c-list span { color: #e2e8f0; font-size: 15px; }
 
-      .timeline { position: relative; }
-      .timeline::before {
-         content: '';
-         position: absolute;
-         left: 0;
-         top: 0;
-         bottom: 0;
-         width: 3px;
-         background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-      }
-      .timeline-item { margin-left: 30px; padding-bottom: 30px; }
-      .timeline-item::before {
-         content: '';
-         position: absolute;
-         left: -21px;
-         top: 5px;
-         width: 15px;
-         height: 15px;
-         border-radius: 50%;
-         background: #667eea;
-         border: 3px solid white;
-         box-shadow: 0 0 0 3px #667eea;
-      }
+    footer { background: #0b1222; color: #64748b; font-size: 14px; padding: 28px 0; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-      .section-title {
-         position: relative;
-         display: inline-block;
-         padding-bottom: 10px;
-      }
-      .section-title::after {
-         content: '';
-         position: absolute;
-         bottom: 0;
-         left: 0;
-         width: 100%;
-         height: 3px;
-         background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-         border-radius: 2px;
-      }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .status i { animation: none; } }
 
-      .contact-box {
-         transition: all 0.3s ease;
-         border-left: 4px solid transparent;
-      }
-      .contact-box:hover {
-         border-left-color: #667eea;
-         transform: translateX(10px);
-      }
-
-      @media (max-width: 768px) {
-         .timeline::before { left: 0; }
-         .timeline-item { margin-left: 20px; }
-         .timeline-item::before { left: -16px; }
-      }
-
-      /* project button style */
-      .project-btn {
-         display: inline-flex;
-         align-items: center;
-         gap: 0.5rem;
-         padding: 0.5rem 1rem;
-         border-radius: 9999px;
-         font-size: 0.875rem;
-         font-weight: 600;
-         transition: all 0.2s;
-      }
-      .project-btn.github {
-         background-color: #1f2937;
-         color: white;
-      }
-      .project-btn.github:hover {
-         background-color: #111827;
-         transform: scale(1.05);
-      }
-      .project-btn.gallery {
-         background-color: #8b5cf6;
-         color: white;
-      }
-      .project-btn.gallery:hover {
-         background-color: #7c3aed;
-         transform: scale(1.05);
-      }
-   </style>
+    @media (max-width: 960px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .photo-wrap { order: -1; }
+      .photo-wrap img { width: 220px; height: 220px; }
+      .code-tag.t1 { left: -30px; } .code-tag.t2 { right: -30px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .skills { grid-template-columns: 1fr 1fr; }
+      .job { grid-template-columns: 1fr; gap: 10px; }
+      .project.featured { grid-column: auto; }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .nav-links a.nav-cta { border: 0; margin-top: 12px; text-align: center; }
+      .menu-btn { display: block; }
+      .hero { padding: 56px 0 48px; text-align: center; }
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+      .btns { justify-content: center; }
+      .skills, .edu { grid-template-columns: 1fr; }
+      .projects { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+    }
+  </style>
 </head>
 
-<body class="bg-gray-50">
-   <!-- Navigation (unchanged, but keep mobile menu) -->
-   <nav class="sticky top-0 z-50 bg-white bg-opacity-95 backdrop-blur-md shadow-lg">
-      <div class="max-w-6xl mx-auto px-4 py-4">
-         <div class="flex justify-between items-center">
-            <div class="flex items-center gap-2">
-               <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                  <i class="fas fa-code text-white text-lg"></i>
-               </div>
-               <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Rashid Ali</h1>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="#top" class="brand">rashid<span>.</span>ali<span>()</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i class="fas fa-bars"></i></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Hire me</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="status"><i></i> Open to remote contract &amp; part-time work</div>
+            <h1>Rashid Ali</h1>
+            <p class="role">Full-Stack Software Engineer: <em>front end to back end</em></p>
+            <p class="lead">I build and ship production web and mobile apps with Vue.js, Next.js, TypeScript, FastAPI, Laravel and PostgreSQL. That includes real-time multiplayer games for live events, assessment platforms and training systems used by corporate clients.</p>
+            <div class="btns">
+              <a href="mailto:rashidalivvr087@gmail.com" class="btn btn-dark"><i class="fas fa-envelope"></i> Get in touch</a>
+              <a href="#projects" class="btn btn-line"><i class="fas fa-layer-group"></i> View projects</a>
             </div>
-            <div class="hidden md:flex gap-8 text-gray-700 font-medium">
-               <a href="#profile" class="hover:text-blue-600 transition duration-300 relative group"> Profile <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span></a>
-               <a href="#experience" class="hover:text-blue-600 transition duration-300 relative group"> Experience <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span></a>
-               <a href="#skills" class="hover:text-blue-600 transition duration-300 relative group"> Skills <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span></a>
-               <a href="#contact" class="hover:text-blue-600 transition duration-300 relative group"> Contact <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:w-full transition-all duration-300"></span></a>
+          </div>
+          <div class="photo-wrap">
+            <span class="code-tag t1">const role = "full-stack";</span>
+            <img src="profile.jpeg" alt="Portrait of Rashid Ali" width="300" height="300">
+            <span class="code-tag t2">await ship();</span>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><b>1.5+ yrs</b><span>Professional experience</span></div>
+          <div class="stat"><b>9+</b><span>Web apps shipped at Select</span></div>
+          <div class="stat"><b>5</b><span>Languages in production</span></div>
+          <div class="stat"><b>Remote</b><span>UAE client, India based</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About -->
+    <section id="about" class="alt">
+      <div class="wrap">
+        <p class="eyebrow">// about</p>
+        <h2 class="sec-title">I own features end to end.</h2>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>I'm a Full-Stack Software Engineer at <strong>Select Training and Management Consultancy (UAE)</strong>, working remotely from Kozhikode, Kerala. I design the database, write the API, build the UI and deploy it, then watch it run in a room full of people.</p>
+            <p>I started in mobile with Flutter and Dart, then moved to full-stack web. Today I work across TypeScript, JavaScript, Python, PHP and Dart, and I'm comfortable jumping into an unfamiliar codebase, understanding its architecture and fixing or extending it.</p>
+            <p>I care about code that's correct, secure and easy to maintain: layered architecture, validated inputs, role-based access and tests that cover the whole workflow.</p>
+          </div>
+          <ul class="about-list reveal">
+            <li><i class="fas fa-bolt"></i><div><strong>Real-time systems</strong><span>WebSockets, Socket.IO, live leaderboards, QR join flows</span></div></li>
+            <li><i class="fas fa-shield-halved"></i><div><strong>Secure by default</strong><span>RBAC, Zod validation, rate limiting, end-to-end release tests</span></div></li>
+            <li><i class="fas fa-diagram-project"></i><div><strong>Clean architecture</strong><span>Route, validation, service, repository, ORM</span></div></li>
+            <li><i class="fas fa-code-branch"></i><div><strong>Unfamiliar codebases</strong><span>Read the architecture, then debug, modify and extend</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="wrap">
+        <p class="eyebrow">// experience</p>
+        <h2 class="sec-title">Where I've worked</h2>
+        <p class="sec-intro">From maintaining mobile apps to owning full-stack products for a UAE training consultancy.</p>
+        <div class="timeline">
+          <article class="job reveal">
+            <div class="job-meta">
+              <div class="date">Apr 2026 – Present</div>
+              <div class="place">UAE · Remote · Full-time</div>
             </div>
-            <button id="menu-btn" class="md:hidden text-gray-700 focus:outline-none text-2xl"><i class="fas fa-bars"></i></button>
-         </div>
-         <div id="mobile-menu" class="md:hidden hidden mt-4 pb-2 flex flex-col gap-3 text-gray-700 font-medium border-t border-gray-200 pt-4">
-            <a href="#profile" class="hover:text-blue-600 transition py-2 px-2 rounded hover:bg-blue-50">Profile</a>
-            <a href="#experience" class="hover:text-blue-600 transition py-2 px-2 rounded hover:bg-blue-50">Experience</a>
-            <a href="#skills" class="hover:text-blue-600 transition py-2 px-2 rounded hover:bg-blue-50">Skills</a>
-            <a href="#contact" class="hover:text-blue-600 transition py-2 px-2 rounded hover:bg-blue-50">Contact</a>
-         </div>
-      </div>
-   </nav>
-
-   <!-- Hero Section (unchanged) -->
-   <section class="relative overflow-hidden py-16 md:py-24 px-4">
-      <div class="absolute inset-0 z-0">
-         <div class="absolute top-20 left-10 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-         <div class="absolute top-40 right-10 w-72 h-72 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-         <div class="absolute -bottom-8 left-1/2 w-72 h-72 bg-pink-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
-      </div>
-      <div class="max-w-6xl mx-auto relative z-10">
-         <div class="flex flex-col lg:flex-row items-center gap-16">
-            <div class="lg:w-1/3 flex justify-center animate-fade-up">
-               <div class="relative">
-                  <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur-2xl opacity-30 animate-pulse-glow"></div>
-                  <img src="profile.jpeg" alt="Rashid Ali" class="w-48 h-48 sm:w-64 sm:h-64 rounded-full border-8 border-white shadow-2xl object-cover relative z-10 animate-float">
-               </div>
+            <div class="job-body">
+              <h3>Full-Stack Software Engineer</h3>
+              <p class="company">Select Training and Management Consultancy L.L.C.</p>
+              <ul>
+                <li>Develop, debug and deploy production full-stack apps for corporate training, team-building events and recruitment, owning both front end and back end.</li>
+                <li>Built real-time multiplayer games (Sketch &amp; Guess, Scattergories, QRious Quest, Don't Azoom!) with WebSockets and Socket.IO, played live from attendees' phones.</li>
+                <li>Delivered Progress File, a training platform for NYU Abu Dhabi with pre/post assessments, gap analysis and automated PDF portfolios.</li>
+                <li>Built Digital PCQ to replace paper questionnaires, secured with role-based access, input validation, rate limiting and an end-to-end release test.</li>
+                <li>Work across several repositories in different stacks, deploying with PM2 and Docker Compose.</li>
+              </ul>
+              <div class="tags"><span class="tag">Vue 3</span><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">Laravel</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Prisma</span><span class="tag">Socket.IO</span><span class="tag">Docker</span></div>
             </div>
-            <div class="lg:w-2/3 animate-slide-left text-center lg:text-left">
-               <span class="inline-block px-4 py-2 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold mb-4"><i class="fas fa-star mr-2"></i> Welcome to My Portfolio</span>
-               <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Rashid Ali</h2>
-               <p class="text-2xl sm:text-3xl font-bold text-gray-700 mb-6"><i class="fas fa-mobile-alt text-blue-600 mr-2"></i> Flutter Developer</p>
-               <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">Enthusiastic Flutter Developer with a solid foundation in Dart, Flutter, and UI design. Eager to apply skills in cross-platform mobile app development and grow as part of an innovative software team.</p>
-               <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
-                  <a href="mailto:rashidalivvr087@gmail.com" class="btn-primary text-white px-8 py-3 rounded-lg font-bold flex items-center gap-2 shadow-lg"><i class="fas fa-envelope"></i> Get In Touch</a>
-                  <a href="#contact" class="px-8 py-3 rounded-lg font-bold border-2 border-blue-600 text-blue-600 hover:bg-blue-50 transition duration-300 flex items-center gap-2"><i class="fas fa-arrow-down"></i> Learn More</a>
-               </div>
-               <div class="flex gap-6 mt-10 justify-center lg:justify-start">
-                  <div class="text-center"><p class="text-3xl font-bold text-blue-600">3+</p><p class="text-gray-600">Projects Completed</p></div>
-                  <div class="text-center"><p class="text-3xl font-bold text-purple-600">7 months</p><p class="text-gray-600">Experience</p></div>
-               </div>
+          </article>
+
+          <article class="job reveal">
+            <div class="job-meta">
+              <div class="date">Mar 2025 – Apr 2026</div>
+              <div class="place">Kochi, Kerala · On-site</div>
             </div>
-         </div>
-      </div>
-   </section>
-
-   <!-- Profile Section (unchanged) -->
-   <section id="profile" class="py-16 md:py-20 px-4 bg-white">
-      <div class="max-w-6xl mx-auto">
-         <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 section-title flex items-center gap-3"><i class="fas fa-user-circle text-blue-600 text-3xl"></i> About Me</h3>
-         <div class="grid lg:grid-cols-2 gap-12">
-            <div class="space-y-6">
-               <p class="text-lg text-gray-700 leading-relaxed">I'm a passionate Flutter developer with expertise in building high-quality, cross-platform mobile applications.</p>
-               <p class="text-lg text-gray-700 leading-relaxed">With a strong foundation in Dart and Flutter, I focus on creating intuitive user interfaces and robust backend integrations. My commitment is to write clean, reliable code that not only works but works exceptionally well.</p>
-               <div class="grid grid-cols-2 gap-4 mt-8">
-                  <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg"><i class="fas fa-check-circle text-green-500 text-xl"></i><span class="text-gray-700">Problem Solving</span></div>
-                  <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg"><i class="fas fa-check-circle text-green-500 text-xl"></i><span class="text-gray-700">UI/UX Design</span></div>
-                  <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg"><i class="fas fa-check-circle text-green-500 text-xl"></i><span class="text-gray-700">API Integration</span></div>
-                  <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg"><i class="fas fa-check-circle text-green-500 text-xl"></i><span class="text-gray-700">Firebase</span></div>
-               </div>
+            <div class="job-body">
+              <h3>Flutter Developer Intern</h3>
+              <p class="company">Design-Pods</p>
+              <ul>
+                <li>Joined existing Flutter and PHP codebases, then modified, debugged and maintained front-end and back-end components.</li>
+                <li>Delivered UI improvements and new features for cross-platform mobile apps.</li>
+                <li>Integrated REST APIs and worked on the PHP back end, SQL database and admin panel (HTML, CSS).</li>
+              </ul>
+              <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag">REST APIs</span></div>
             </div>
-            <div class="bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-2xl border border-blue-100">
-               <h4 class="text-2xl font-bold text-gray-800 mb-6">Key Highlights</h4>
-               <div class="space-y-4">
-                  <div class="flex gap-4"><div class="w-1 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div><div><p class="font-semibold text-gray-800">Cross-Platform Development</p><p class="text-gray-600 text-sm">Building apps that run seamlessly on iOS and Android</p></div></div>
-                  <div class="flex gap-4"><div class="w-1 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div><div><p class="font-semibold text-gray-800">Modern UI Frameworks</p><p class="text-gray-600 text-sm">Creating beautiful and responsive user interfaces</p></div></div>
-                  <div class="flex gap-4"><div class="w-1 bg-gradient-to-b from-blue-600 to-purple-600 rounded-full"></div><div><p class="font-semibold text-gray-800">Backend Integration</p><p class="text-gray-600 text-sm">Seamlessly connecting with Firebase and REST APIs</p></div></div>
-               </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="alt">
+      <div class="wrap">
+        <p class="eyebrow">// projects</p>
+        <h2 class="sec-title">Things I've built</h2>
+        <p class="sec-intro">Most of these run at live corporate events, where hundreds of people join from their phones on venue Wi-Fi.</p>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="realtime">Real-time</button>
+          <button class="filter" data-filter="platform">Platforms</button>
+          <button class="filter" data-filter="mobile">Mobile</button>
+        </div>
+
+        <div class="projects">
+          <article class="project featured reveal" data-cat="realtime">
+            <p class="p-kind">Featured · Real-time multiplayer</p>
+            <h3>QRious Quest: live networking game</h3>
+            <p>A phone-first game that gets people at events talking to strangers. Players scan each other's QR codes, complete quests, and climb a live TV leaderboard that ends with a winner celebration.</p>
+            <ul>
+              <li>Host controls: start, pause, resume, finish, reset</li>
+              <li>Live Socket.IO updates for joins, scores and the leaderboard</li>
+              <li>Admin question bank plus custom questions per event</li>
+            </ul>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Socket.IO</span><span class="tag">Tailwind</span></div>
+          </article>
+
+          <article class="project reveal" data-cat="platform">
+            <p class="p-kind">Platform · NYU Abu Dhabi</p>
+            <h3>Progress File</h3>
+            <p>Training management platform with a learner portal and admin console: pre/post assessments with gap analysis, game-based learning, reflections and auto-generated PDF portfolios.</p>
+            <div class="tags"><span class="tag">Vue 3</span><span class="tag">Laravel 11</span><span class="tag">MySQL</span><span class="tag">Pinia</span><span class="tag">PrimeVue</span></div>
+            <div class="p-links">
+              <a class="p-link" href="https://github.com/rashid-droi/Progress-File" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+              <a class="p-link" href="https://drive.google.com/drive/folders/1chJiqyZ5hfz_VHOJGRZlF7UpdB_vyc1P?usp=drive_link" target="_blank" rel="noopener"><i class="fas fa-images"></i> Gallery</a>
             </div>
-         </div>
-      </div>
-   </section>
+          </article>
 
-   <!-- Experience Section with added GitHub & Gallery buttons for Progress File and Adkar -->
-   <section id="experience" class="py-16 md:py-20 px-4 bg-gradient-to-b from-gray-50 to-white">
-      <div class="max-w-6xl mx-auto">
-         <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 section-title flex items-center gap-3"><i class="fas fa-briefcase text-blue-600 text-3xl"></i> Professional Experience</h3>
-         <div class="timeline space-y-8">
+          <article class="project reveal" data-cat="platform">
+            <p class="p-kind">Platform · Digital forms</p>
+            <h3>Digital PCQ</h3>
+            <p>Replaced paper pre-course questionnaires. Learners answer by scanning a QR code; facilitators get consolidated PDF and Excel reports with training recommendations.</p>
+            <div class="tags"><span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">Prisma 7</span><span class="tag">Auth.js</span><span class="tag">Zod</span></div>
+          </article>
 
-            <!-- Progress File Card (with two buttons) -->
-            <div class="timeline-item relative pl-12 bg-white p-6 rounded-xl shadow-md experience-card">
-               <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
-                  <div>
-                     <h4 class="text-2xl font-bold text-gray-800">Progress File</h4>
-                     <p class="text-gray-600 text-sm mt-1">Freelance Project</p>
-                  </div>
-                  <span class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold">3 months</span>
-               </div>
-               <div class="space-y-3">
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> API integrated cross-platform mobile application</p>
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Implemented RESTful API integration for data synchronization</p>
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Developed responsive UI with Flutter best practices</p>
-                  <div class="flex flex-wrap gap-2 mt-4">
-                     <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">Flutter</span>
-                     <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">Dart</span>
-                     <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">REST API</span>
-                  </div>
-                  <!-- Two new buttons -->
-                  <div class="flex flex-wrap gap-3 mt-5 pt-2 border-t border-gray-100">
-                     <a href="https://github.com/rashid-droi/Progress-File" target="_blank" class="project-btn github"><i class="fab fa-github"></i> GitHub</a>
-                     <a href="https://drive.google.com/drive/folders/1chJiqyZ5hfz_VHOJGRZlF7UpdB_vyc1P?usp=drive_link" target="_blank" class="project-btn gallery"><i class="fas fa-images"></i> Gallery</a>
-                  </div>
-               </div>
+          <article class="project reveal" data-cat="realtime">
+            <p class="p-kind">Real-time · Drawing game</p>
+            <h3>Sketch &amp; Guess</h3>
+            <p>Pictionary-style team-building game. One player sketches, the room guesses live from their phones, over a custom Node.js WebSocket server.</p>
+            <div class="tags"><span class="tag">Next.js 15</span><span class="tag">WebSockets</span><span class="tag">Redis</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
+          </article>
+
+          <article class="project reveal" data-cat="realtime">
+            <p class="p-kind">Real-time · Word game</p>
+            <h3>Scattergories</h3>
+            <p>Live multiplayer word-category game with a QR join flow, scoring charts and a health-checked API, deployed with PM2.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">WebSockets</span><span class="tag">Prisma</span><span class="tag">Chart.js</span></div>
+          </article>
+
+          <article class="project reveal" data-cat="realtime">
+            <p class="p-kind">Real-time · Icebreaker</p>
+            <h3>TickTalk</h3>
+            <p>Attendees get 30 "find someone who…" challenges and complete them with a selfie or signature. Every completion lands on a live public photo wall. Built for rooms of hundreds on unreliable venue Wi-Fi.</p>
+            <div class="tags"><span class="tag">Vue.js</span><span class="tag">FastAPI</span><span class="tag">Python</span></div>
+          </article>
+
+          <article class="project reveal" data-cat="realtime">
+            <p class="p-kind">Real-time · Photo game</p>
+            <h3>Don't Azoom!</h3>
+            <p>Teams race to name everyday objects from extremely zoomed-in photos. Includes a facilitator control room, projector view with a live leaderboard, and an admin photo bank.</p>
+            <div class="tags"><span class="tag">Next.js 16</span><span class="tag">shadcn/ui</span><span class="tag">Prisma</span><span class="tag">Zod</span></div>
+          </article>
+
+          <article class="project reveal" data-cat="platform">
+            <p class="p-kind">Platform · No-code</p>
+            <h3>Dynamic Assessment Builder</h3>
+            <p>Admins build custom assessments without code; candidates take them on mobile, with automated scoring and PDF reports for training and recruitment.</p>
+            <div class="tags"><span class="tag">Vue.js</span><span class="tag">FastAPI</span><span class="tag">MySQL</span></div>
+          </article>
+
+          <article class="project reveal" data-cat="platform">
+            <p class="p-kind">Platform · Events</p>
+            <h3>QR Generator &amp; Event Check-in</h3>
+            <p>Generates unique participant QR codes and handles registration, QR check-in, attendance tracking and reporting for corporate events.</p>
+            <div class="tags"><span class="tag">Vue.js</span><span class="tag">Vite</span><span class="tag">FastAPI</span><span class="tag">MySQL</span></div>
+            <div class="p-links">
+              <a class="p-link" href="https://teambuilding-selecttraining.com/qr/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Live site</a>
             </div>
+          </article>
 
-            <!-- Adkar Application Card (with two buttons) -->
-            <div class="timeline-item relative pl-12 bg-white p-6 rounded-xl shadow-md experience-card">
-               <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
-                  <div>
-                     <h4 class="text-2xl font-bold text-gray-800">Adkar Application</h4>
-                     <p class="text-gray-600 text-sm mt-1">Freelance Project</p>
-                  </div>
-                  <span class="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-2 rounded-full text-sm font-bold">2 months</span>
-               </div>
-               <div class="space-y-3">
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Built complete Firebase backend with authentication</p>
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Real-time data synchronization using Firestore</p>
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Cloud storage integration for media files</p>
-                  <div class="flex flex-wrap gap-2 mt-4">
-                     <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Flutter</span>
-                     <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Firebase</span>
-                     <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Firestore</span>
-                  </div>
-                  <!-- Two new buttons -->
-                  <div class="flex flex-wrap gap-3 mt-5 pt-2 border-t border-gray-100">
-                     <a href="https://github.com/rashid-droi/adhkar" target="_blank" class="project-btn github"><i class="fab fa-github"></i> GitHub</a>
-                     <a href="https://drive.google.com/drive/folders/1XrUwwP6OvupvGu0JZasEwPQw09_YBcg5?usp=drive_link" target="_blank" class="project-btn gallery"><i class="fas fa-images"></i> Gallery</a>
-                  </div>
-               </div>
+          <article class="project reveal" data-cat="mobile">
+            <p class="p-kind">Mobile · Flutter</p>
+            <h3>Adhkar App</h3>
+            <p>Cross-platform mobile app with Firebase Authentication and Firestore for secure user data, built with state management and clean architecture.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">Firestore</span></div>
+            <div class="p-links">
+              <a class="p-link" href="https://github.com/rashid-droi/adhkar" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+              <a class="p-link" href="https://drive.google.com/drive/folders/1XrUwwP6OvupvGu0JZasEwPQw09_YBcg5?usp=drive_link" target="_blank" rel="noopener"><i class="fas fa-images"></i> Gallery</a>
             </div>
-
-            <!-- Design Pods Card (optional buttons, can be added similarly but not required) -->
-            <div class="timeline-item relative pl-12 bg-white p-6 rounded-xl shadow-md experience-card">
-               <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
-                  <div>
-                     <h4 class="text-2xl font-bold text-gray-800">Design Pods</h4>
-                     <p class="text-gray-600 text-sm mt-1">Freelance Project</p>
-                  </div>
-                  <span class="bg-gradient-to-r from-teal-500 to-cyan-500 text-white px-4 py-2 rounded-full text-sm font-bold">2 months</span>
-               </div>
-               <div class="space-y-3">
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Implemented pixel-perfect UI designs from Figma prototypes</p>
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Built custom animations and transitions for interactive experience</p>
-                  <p class="text-gray-700 flex items-center gap-2"><i class="fas fa-star text-yellow-400"></i> Optimized app performance and responsive layouts for multiple devices</p>
-                  <div class="flex flex-wrap gap-2 mt-4">
-                     <span class="bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-sm font-semibold">Flutter</span>
-                     <span class="bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-sm font-semibold">Dart</span>
-                     <span class="bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-sm font-semibold">UI/UX</span>
-                     <span class="bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-sm font-semibold">Animations</span>
-                  </div>
-                  <!-- (buttons not requested, but you could add similar ones) -->
-               </div>
-            </div>
-         </div>
+          </article>
+        </div>
       </div>
-   </section>
+    </section>
 
-   <!-- Rest of the sections (Skills, Education, Hobbies, Contact, Footer) unchanged -->
-   <section id="skills" class="py-16 md:py-20 px-4 bg-white relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
-      <div class="max-w-6xl mx-auto relative z-10">
-         <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 section-title flex items-center gap-3"><i class="fas fa-code text-blue-600 text-3xl"></i> Technical Skills</h3>
-         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="skill-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl border-2 border-blue-200 hover:border-blue-400"><div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-xl flex items-center justify-center mb-6 shadow-lg"><i class="fas fa-mobile-alt text-white text-3xl"></i></div><h4 class="text-2xl font-bold text-gray-800 mb-4">Mobile Development</h4><ul class="space-y-3"><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-blue-600"></i><span>Flutter Framework</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-blue-600"></i><span>Dart Programming</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-blue-600"></i><span>Responsive Design</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-blue-600"></i><span>State Management</span></li></ul></div>
-            <div class="skill-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl border-2 border-purple-200 hover:border-purple-400"><div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-pink-500 rounded-xl flex items-center justify-center mb-6 shadow-lg"><i class="fas fa-database text-white text-3xl"></i></div><h4 class="text-2xl font-bold text-gray-800 mb-4">Backend & APIs</h4><ul class="space-y-3"><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-purple-600"></i><span>Firebase Authentication</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-purple-600"></i><span>Firestore Database</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-purple-600"></i><span>REST API Integration</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-purple-600"></i><span>Cloud Storage</span></li></ul></div>
-            <div class="skill-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl border-2 border-green-200 hover:border-green-400"><div class="w-16 h-16 bg-gradient-to-br from-green-600 to-emerald-500 rounded-xl flex items-center justify-center mb-6 shadow-lg"><i class="fas fa-tools text-white text-3xl"></i></div><h4 class="text-2xl font-bold text-gray-800 mb-4">Tools & IDEs</h4><ul class="space-y-3"><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-green-600"></i><span>GitHub & Git</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-green-600"></i><span>Android Studio</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-green-600"></i><span>Visual Studio Code</span></li><li class="flex items-center gap-3 text-gray-700"><i class="fas fa-check-circle text-green-600"></i><span>Figma Design</span></li></ul></div>
-         </div>
-         <div class="mt-16"><h4 class="text-2xl font-bold text-gray-800 mb-8">Proficiency Levels</h4><div class="space-y-6">
-            <div><div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">Flutter & Dart</span><span class="text-blue-600 font-bold">90%</span></div><div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-600 to-cyan-500 w-[90%] rounded-full transition-all duration-500"></div></div></div>
-            <div><div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">Firebase Integration</span><span class="text-purple-600 font-bold">85%</span></div><div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-purple-600 to-pink-500 w-[85%] rounded-full transition-all duration-500"></div></div></div>
-            <div><div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">REST API Integration</span><span class="text-green-600 font-bold">80%</span></div><div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-green-600 to-emerald-500 w-[80%] rounded-full transition-all duration-500"></div></div></div>
-         </div></div>
+    <!-- Skills -->
+    <section id="skills">
+      <div class="wrap">
+        <p class="eyebrow">// skills</p>
+        <h2 class="sec-title">My toolkit</h2>
+        <p class="sec-intro">Tools I've used to ship real products, not just tutorials.</p>
+        <div class="skills">
+          <div class="skill-group reveal"><h3><i class="fas fa-terminal"></i> Languages</h3><div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">PHP</span><span class="chip">Dart</span><span class="chip">SQL</span><span class="chip">HTML / CSS</span></div></div>
+          <div class="skill-group reveal"><h3><i class="fas fa-display"></i> Front end</h3><div class="chips"><span class="chip">Vue 3</span><span class="chip">Pinia</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">PrimeVue</span><span class="chip">PrimeReact</span><span class="chip">shadcn/ui</span><span class="chip">Chart.js</span><span class="chip">Vite</span></div></div>
+          <div class="skill-group reveal"><h3><i class="fas fa-server"></i> Back end</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">Laravel</span><span class="chip">REST APIs</span><span class="chip">WebSockets</span><span class="chip">Socket.IO</span><span class="chip">Auth.js</span><span class="chip">Zod</span></div></div>
+          <div class="skill-group reveal"><h3><i class="fas fa-database"></i> Data</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Prisma ORM</span><span class="chip">Firestore</span></div></div>
+          <div class="skill-group reveal"><h3><i class="fas fa-mobile-screen"></i> Mobile</h3><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase Auth</span><span class="chip">MVVM</span><span class="chip">State management</span></div></div>
+          <div class="skill-group reveal"><h3><i class="fas fa-gears"></i> DevOps &amp; practice</h3><div class="chips"><span class="chip">Docker</span><span class="chip">PM2</span><span class="chip">Git / GitHub</span><span class="chip">RBAC</span><span class="chip">E2E testing</span><span class="chip">PDF / Excel reports</span></div></div>
+        </div>
       </div>
-   </section>
+    </section>
 
-   <section class="py-16 md:py-20 px-4 bg-gradient-to-r from-blue-50 to-purple-50">
-      <div class="max-w-6xl mx-auto">
-         <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 section-title flex items-center gap-3"><i class="fas fa-graduation-cap text-blue-600 text-3xl"></i> Education</h3>
-         <div class="grid md:grid-cols-2 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition border-l-4 border-blue-600"><div class="flex items-start justify-between mb-4 flex-wrap gap-2"><div><h4 class="text-2xl font-bold text-gray-800">BA Arabic</h4><p class="text-gray-600 mt-2">University of Calicut</p></div><span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-bold text-sm">2020 - 2023</span></div><p class="text-gray-600">PTM College Perinthalmanna</p><div class="mt-4 flex gap-2"><span class="inline-block bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">Language Studies</span><span class="inline-block bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">Cultural Focus</span></div></div>
-            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition border-l-4 border-purple-600"><div class="flex items-start justify-between mb-4 flex-wrap gap-2"><div><h4 class="text-2xl font-bold text-gray-800">MA Arabic</h4><p class="text-gray-600 mt-2">Indira Gandhi National University</p></div><span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-lg font-bold text-sm">Ongoing</span></div><p class="text-gray-600">Distance Learning</p><div class="mt-4 flex gap-2"><span class="inline-block bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-sm">Arabic essays</span><span class="inline-block bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-sm">Islamic articles</span></div></div>
-         </div>
+    <!-- Education -->
+    <section id="education" class="alt">
+      <div class="wrap">
+        <p class="eyebrow">// education</p>
+        <h2 class="sec-title">Education</h2>
+        <div class="edu" style="margin-top:32px">
+          <div class="edu-card reveal"><span class="date">2024 – 2026</span><h3>MA, Arabic Language and Literature</h3><p>Indira Gandhi National Open University (IGNOU)</p></div>
+          <div class="edu-card reveal"><span class="date">2020 – 2023</span><h3>BA, Arabic Language and Literature</h3><p>PTM College, Perinthalmanna (University of Calicut)</p></div>
+        </div>
+        <p style="margin-top:24px;color:var(--muted)">Languages: English, Malayalam, Arabic</p>
       </div>
-   </section>
+    </section>
 
-   <section class="py-16 md:py-20 px-4 bg-white">
-      <div class="max-w-6xl mx-auto">
-         <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-12 section-title flex items-center gap-3"><i class="fas fa-heart text-red-500 text-3xl"></i> Hobbies & Interests</h3>
-         <div class="grid md:grid-cols-2 gap-8">
-            <div class="bg-gradient-to-br from-red-50 to-pink-50 p-8 rounded-2xl border-2 border-red-200 hover:border-red-400 transition skill-card"><div class="w-16 h-16 bg-gradient-to-br from-red-600 to-pink-500 rounded-xl flex items-center justify-center mb-6 shadow-lg"><i class="fas fa-laptop-code text-white text-3xl"></i></div><h4 class="text-2xl font-bold text-gray-800 mb-2">Programming</h4><p class="text-gray-600">Building innovative solutions and exploring new technologies</p></div>
-            <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-2xl border-2 border-blue-200 hover:border-blue-400 transition skill-card"><div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-xl flex items-center justify-center mb-6 shadow-lg"><i class="fas fa-globe text-white text-3xl"></i></div><h4 class="text-2xl font-bold text-gray-800 mb-2">Traveling</h4><p class="text-gray-600">Exploring new cultures and gaining diverse perspectives</p></div>
-         </div>
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <p class="eyebrow">// contact</p>
+          <h2 class="sec-title">Have a project or a contract role?</h2>
+          <p class="big">I'm available for remote contract, part-time and task-based work with teams in any time zone. Tell me what you're building.</p>
+          <div class="btns">
+            <a href="mailto:rashidalivvr087@gmail.com" class="btn btn-dark"><i class="fas fa-paper-plane"></i> Email me</a>
+            <a href="https://www.linkedin.com/in/rashid-ali-050b6833b" target="_blank" rel="noopener" class="btn btn-line"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
+        <ul class="c-list reveal">
+          <li><a href="mailto:rashidalivvr087@gmail.com"><i class="fas fa-envelope"></i><div><small>email</small><span>rashidalivvr087@gmail.com</span></div></a></li>
+          <li><a href="tel:+919947413492"><i class="fas fa-phone"></i><div><small>phone</small><span>+91 99474 13492</span></div></a></li>
+          <li><a href="https://github.com/rashid-droi" target="_blank" rel="noopener"><i class="fab fa-github"></i><div><small>github</small><span>github.com/rashid-droi</span></div></a></li>
+          <li><a href="https://www.linkedin.com/in/rashid-ali-050b6833b" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i><div><small>linkedin</small><span>linkedin.com/in/rashid-ali-050b6833b</span></div></a></li>
+        </ul>
       </div>
-   </section>
+    </section>
+  </main>
 
-   <section id="contact" class="py-16 md:py-20 px-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600">
-      <div class="max-w-6xl mx-auto">
-         <h3 class="text-3xl md:text-4xl font-bold text-white mb-12 flex items-center gap-3"><i class="fas fa-envelope text-white text-3xl"></i> Get In Touch</h3>
-         <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8 mb-12">
-            <div class="contact-box bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-2xl border border-white border-opacity-20 hover:bg-opacity-20 text-white"><div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4"><i class="fas fa-phone text-2xl"></i></div><h4 class="text-xl font-bold mb-2">Phone</h4><p class="text-blue-100"><a href="tel:+919947413492" class="hover:underline">+91 9947413492</a></p></div>
-            <div class="contact-box bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-2xl border border-white border-opacity-20 hover:bg-opacity-20 text-white"><div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4"><i class="fas fa-envelope text-2xl"></i></div><h4 class="text-xl font-bold mb-2">Email</h4><p class="text-blue-100"><a href="mailto:rashidalivvr087@gmail.com" class="hover:underline">rashidalivvr087@gmail.com</a></p></div>
-            <div class="contact-box bg-white bg-opacity-10 backdrop-blur-md p-8 rounded-2xl border border-white border-opacity-20 hover:bg-opacity-20 text-white"><div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-4"><i class="fas fa-map-marker-alt text-2xl"></i></div><h4 class="text-xl font-bold mb-2">Location</h4><p class="text-blue-100">Malappuram, Kerala, India</p></div>
-         </div>
-         <div class="text-center"><a href="mailto:rashidalivvr087@gmail.com" class="inline-block bg-white text-blue-600 px-10 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition transform hover:scale-105"><i class="fas fa-envelope mr-2"></i> Send me an Email</a></div>
-      </div>
-   </section>
+  <footer>
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Rashid Ali · Kozhikode, Kerala, India</p>
+      <p class="mono">rashid-droi.github.io/portfolio</p>
+    </div>
+  </footer>
 
-   <section class="py-16 px-4 bg-gray-900 relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10"><div class="absolute top-0 left-0 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl"></div><div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500 rounded-full filter blur-3xl"></div></div>
-      <div class="max-w-4xl mx-auto relative z-10 text-center"><div class="text-6xl text-gray-600 mb-4"><i class="fas fa-quote-left"></i></div><blockquote class="text-2xl md:text-3xl font-bold text-white mb-4 leading-relaxed">The best code is not necessarily the fastest, but the one that works reliably—and I am committed to making it work.</blockquote><p class="text-gray-400 text-lg">Rashid Ali</p></div>
-   </section>
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('menu-btn');
+    const links = document.getElementById('nav-links');
+    btn.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      btn.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.innerHTML = '<i class="fas fa-bars"></i>';
+    }));
 
-   <footer class="bg-gray-950 text-gray-400 py-12 px-4 border-t border-gray-800">
-      <div class="max-w-6xl mx-auto">
-         <div class="grid md:grid-cols-3 gap-8 mb-8">
-            <div><h5 class="text-xl font-bold text-white mb-3 flex items-center gap-2"><i class="fas fa-code text-blue-600"></i> Rashid Ali</h5><p class="text-gray-500">Flutter Developer & Mobile App Enthusiast</p></div>
-            <div><h5 class="text-white font-bold mb-3">Quick Links</h5><ul class="space-y-2 text-sm"><li><a href="#profile" class="hover:text-white transition">Profile</a></li><li><a href="#experience" class="hover:text-white transition">Experience</a></li><li><a href="#skills" class="hover:text-white transition">Skills</a></li><li><a href="#contact" class="hover:text-white transition">Contact</a></li></ul></div>
-            <div><h5 class="text-white font-bold mb-3">Connect</h5><div class="flex gap-4"><a href="mailto:rashidalivvr087@gmail.com" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fas fa-envelope"></i></a><a href="https://github.com" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-github"></i></a><a href="https://linkedin.com" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-linkedin"></i></a></div></div>
-         </div>
-         <div class="border-t border-gray-800 pt-8"><div class="flex flex-col md:flex-row justify-between items-center text-sm"><p>&copy; 2025 Rashid Ali. All rights reserved.</p><p>Crafted with <span class="text-red-500"><i class="fas fa-heart"></i></span> by Rashid Ali</p></div></div>
-      </div>
-   </footer>
+    // Project filters
+    document.querySelectorAll('.filter').forEach(f => f.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+      f.classList.add('active');
+      const cat = f.dataset.filter;
+      document.querySelectorAll('.project').forEach(p => {
+        p.classList.toggle('hidden', cat !== 'all' && p.dataset.cat !== cat);
+      });
+    }));
 
-   <script>
-      const menuBtn = document.getElementById('menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      function toggleMobileMenu() { mobileMenu.classList.toggle('hidden'); }
-      if (menuBtn) { menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileMenu(); }); }
-      document.querySelectorAll('#mobile-menu a').forEach(link => { link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); }); });
-      document.addEventListener('click', (e) => { if (!mobileMenu.contains(e.target) && !menuBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) { mobileMenu.classList.add('hidden'); } });
-   </script>
+    // Reveal on scroll
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
-
 </html>
