@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T15:56:25.613Z",
+        "reason": "Claude triage: remaining pulse is the 'Live' badge inside the animated live-game demo board, depicting a genuinely live game state; decorative availability ping was removed"
+      }
+    ]
+  }
+}
